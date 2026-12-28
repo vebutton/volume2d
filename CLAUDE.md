@@ -97,14 +97,16 @@ Date: 2026-12-28
 
 > Forward-looking only. Archaeology lives in `docs/session-state.md`. Task state lives in `TODO.md`.
 
-**Last:** Project context, requirements and pipeline docs written. Nothing is in Plane
-or on GitHub yet.
+**Last:** 2026-12-28. Repo created and public (T-PROJ-01). Requirements baseline,
+pipeline doc, lab notebook and planner register committed. Nothing in Plane yet.
 
 **Next session — pick up here:**
 1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md.
-2. T-PROJ-01 / T-PROJ-02: create the GitHub repo with protection and Issues off, and add it to the PAT.
-3. T-REQS-01: get Plane conventions from the infra and Plane-host projects (ready signal, labels, item format the orchestrator reads).
-4. T-REQS-02: draft the Plane items for operator approval.
+2. T-PROJ-02: branch protection + Issues off via `gh` (operator approves); operator adds the repo to the PAT.
+3. T-REQS-01: ask the infra and Plane-host projects for Plane conventions. These questions
+   are in TODO.md §3 (ready signal, labels, Plane item vs. task file, starter project
+   ownership, golden tests).
+4. T-REQS-02: draft the Plane items for operator approval, A1 at full TDD depth. Waits on T-REQS-01's answers.
 
 **Continuity reminders:**
 - Requirement IDs (A1…E2) in `docs/requirements.md` are stable. Plane assigns its own

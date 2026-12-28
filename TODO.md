@@ -30,7 +30,7 @@
 ## 1. Items
 
 ### PROJ — Project and repo plumbing
-- [ ] T-PROJ-01 Create the public GitHub repo, push the first commit
+- [x] T-PROJ-01 Create the public GitHub repo, push the first commit (resolved 2026-12-28: github.com/vebutton/volume2d, initial commit bd2e254)
 - [ ] T-PROJ-02 Branch protection (as the infra project's sandbox repo), Issues off, add repo to the builder's PAT
 
 ### REQS — Track 1: Repo and requirements in Plane
