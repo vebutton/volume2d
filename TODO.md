@@ -47,7 +47,7 @@
 ### REQS
 - **T-REQS-04**: the done-test for Track 1. The infra project says the item content is enough to
   start from, and reports its preparation done (builder instructions for this repo, a referee that
-  allows tests written during the task). A1 is built (PR #2). Left: review it against VOL-6. Pickup from Plane comes after that. If
+  allows tests written during the task). A1 is built, reviewed and merged (PR #2). Left: the orchestrator updates VOL-6 in Plane. Pickup from Plane comes after that. If
   an item turns out not to be enough to code from, that's a lab-notebook entry and a format change, not a failure.
 
 ## 3. Open questions
@@ -72,7 +72,7 @@ Each names who answers it. "Ask, don't reinvent": sibling-project questions go t
 | Update `docs/pipeline.md` | When the process changes | — | Before harvesting changes elsewhere |
 
 ## 5. Unscheduled
-- **New pickup rules** (waits on the operator's yes): add a `Draft` state in Plane and move A3 (VOL-8) into it; write A3's exact event lists for review; correct `docs/pipeline.md`. A3 is the item most worth finishing: without it only A2, B1 and C1 can be built.
+- **New pickup rules**: correct `docs/pipeline.md` (states, approval, dependencies, and the builder's model, which A1's PR names as Qwen3.8-Flash-Next). Then write A3's (VOL-8) exact event lists for review: B2, C2, D1 to D3 and E1 all wait for A3.
 - iPad / iPhone version and publishing the pad component (only if E2 says keep). Possible names if published: volpad, finevolume.
 - Feed process notes (local-coder project profile, manual-check item type, "pure core?" and "can the builder build this target?" as standard setup questions, kill-switch question, separate learning vs product success criteria) back to the process advisor after a few items have run.
 - A/B: Qwen4 vs the current builder model on the same task (raise-when from the process advisor).

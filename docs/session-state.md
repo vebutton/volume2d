@@ -63,3 +63,24 @@
   never edits them, and adds missing work to `Backlog`.
 - Claude proposed the `Draft` state, finishing A3 and correcting the docs. The operator stopped for
   the day before deciding. Nothing was changed in Plane.
+
+## 2026-12-29 — A1 merged, roles in Plane settled
+
+**Done**
+- Added the `Draft` state (in Plane's "backlog" group, so match it by name) and moved A3 into it.
+  It is the only item marked not ready.
+- Reviewed A1's PR #2 and recommended merging. The operator merged PR #1 and PR #2.
+
+**A1 review findings (for the lab notebook)**
+- One builder run, no follow-ups. Package setup caused no failed builds. Elapsed time not recorded.
+- All six test cases present with the item's exact values: none weakened or missing. The test file
+  was edited once before the first test run. There is one commit, so git shows no test history.
+- Independent check: five deliberate faults, all caught. The planner machine has no Xcode, so the
+  test code ran through a stand-in for XCTest. The real `swift test` pass comes from the referee.
+- Builder's choice: a geometric curve, with a gain of about 0.45 at the middle of the pad.
+- Model named in the PR: Qwen3.8-Flash-Next.
+- This was the easiest item, so it doesn't settle the skeleton or locked-test questions.
+
+**Decisions**
+- Roles in Plane, agreed by the operator: this project owns its backlog, the infra project owns how
+  the orchestrator works, and the Plane host project runs Plane as a service.
