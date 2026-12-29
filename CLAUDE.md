@@ -79,7 +79,8 @@ operator merges every PR.
   project holds all 5 epics and their items. A1 (and maybe A2) are written to full TDD
   depth and marked ready. The rest are drafted and get refined after A1's first run shows
   what a good item needs.
-- **Status:** Not started.
+- **Status:** Repo done. All epics and items are in Plane; A1 is approved and in `Todo`. Left:
+  the infra project runs A1 (T-REQS-04).
 - **Depends on:** Nothing. This is the first track.
 
 **Further tracks:** None yet. Likely next: monitoring the builder's first runs and
@@ -97,18 +98,24 @@ Date: 2026-12-28
 
 > Forward-looking only. Archaeology lives in `docs/session-state.md`. Task state lives in `TODO.md`.
 
-**Last:** 2026-12-28. Repo created and public (T-PROJ-01). Requirements baseline,
-pipeline doc, lab notebook and planner register committed. Nothing in Plane yet.
+**Last:** 2026-12-28. Repo protected (T-PROJ-02). Plane project Volume2D holds 5 epics and 14 items
+(T-REQS-01 to 03). A1 (VOL-6) is built: PR #2 is open and not yet reviewed. The infra
+project then changed the pickup rules; our docs and Plane don't reflect that yet.
 
-**Next session — pick up here:**
-1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md.
-2. T-PROJ-02: branch protection + Issues off via `gh` (operator approves); operator adds the repo to the PAT.
-3. T-REQS-01: ask the infra and Plane-host projects for Plane conventions. These questions
-   are in TODO.md §3 (ready signal, labels, Plane item vs. task file, starter project
-   ownership, golden tests).
-4. T-REQS-02: draft the Plane items for operator approval, A1 at full TDD depth. Waits on T-REQS-01's answers.
+**Next session — pick up here (one thing at a time, few questions):**
+1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md. Docs PR #1 waits for the operator to merge.
+2. Review A1's PR #2 against VOL-6 and record the measures listed in `docs/pipeline.md` (T-REQS-04).
+3. Waiting on the operator's yes (TODO.md section 5, "New pickup rules"): add a `Draft` state and move
+   A3 (VOL-8) into it, write A3's exact event lists for review, correct `docs/pipeline.md`.
+
+**New pickup rules (these override `docs/pipeline.md` until it is corrected):** `Todo` = do first;
+`Backlog` = ready enough, built when `Todo` is empty; not-ready items need another state. The
+orchestrator builds on unmerged PRs and past pending feel checks, and stops at E2. Not live until it
+can read Plane.
 
 **Continuity reminders:**
+- `main` takes changes only through PRs, docs included. The operator merges.
+- Move an item to `Todo` only when the operator approves that specific item.
 - Requirement IDs (A1…E2) in `docs/requirements.md` are stable. Plane assigns its own
   identifiers, so each Plane item names its requirement ID.
 - Once items are in Plane, Plane is the live requirements source. `docs/requirements.md`

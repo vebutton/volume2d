@@ -31,40 +31,33 @@
 
 ### PROJ — Project and repo plumbing
 - [x] T-PROJ-01 Create the public GitHub repo, push the first commit (resolved 2026-12-28: github.com/vebutton/volume2d, initial commit bd2e254)
-- [ ] T-PROJ-02 Branch protection (as the infra project's sandbox repo), Issues off, add repo to the builder's PAT
+- [x] T-PROJ-02 Branch protection (as the infra project's sandbox repo), Issues off, add repo to the builder's PAT (resolved 2026-12-28: all three done; every change to `main` now needs a PR, admins included)
 
 ### REQS — Track 1: Repo and requirements in Plane
-- [ ] T-REQS-01 Get Plane conventions from the infra and Plane-host projects: ready signal, label set, item format the orchestrator reads
-- [ ] T-REQS-02 Draft the Plane project: 5 epics, 12 items + operator feel-check items; A1 (and maybe A2) at full TDD depth
-- [ ] T-REQS-03 Operator approves the drafts; create them in Plane; mark only A1 (/A2) ready
+- [x] T-REQS-01 Get Plane conventions from the infra and Plane-host projects: ready signal, label set, item format the orchestrator reads (resolved 2026-12-28: `Todo` = approved, no labels, epics are parent items, current item format is enough; see `docs/pipeline.md`)
+- [x] T-REQS-02 Draft the Plane project: 5 epics, 12 items + operator feel-check items; A1 (and maybe A2) at full TDD depth (resolved 2026-12-28: drafted and approved, A1 and A2 at full depth)
+- [x] T-REQS-03 Operator approves the drafts; create them in Plane; mark only A1 (/A2) ready (resolved 2026-12-28: VOL-1 to VOL-19 created; A1 (VOL-6) approved and in `Todo`, the rest in `Backlog`)
 - [ ] T-REQS-04 Infra project confirms the orchestrator can pick up A1 and code from it as written
 
 ## 2. Item detail
 
 ### PROJ
-- **T-PROJ-02**: repo/protection specifics in `CLAUDE.local.md` → GitHub.
+- No open items.
 
 ### REQS
-- **T-REQS-02**: source is `docs/requirements.md`, in the item format in `docs/pipeline.md`.
-  Items other than A1/A2 can stay at handoff depth until A1's run shows what's needed.
-- **T-REQS-04**: the done-test for Track 1. If the infra project says an item isn't
-  enough to code from, that's a lab-notebook entry and a format change, not a failure.
+- **T-REQS-04**: the done-test for Track 1. The infra project says the item content is enough to
+  start from, and reports its preparation done (builder instructions for this repo, a referee that
+  allows tests written during the task). A1 is built (PR #2). Left: review it against VOL-6. Pickup from Plane comes after that. If
+  an item turns out not to be enough to code from, that's a lab-notebook entry and a format change, not a failure.
 
 ## 3. Open questions
 Each names who answers it. "Ask, don't reinvent": sibling-project questions go to that project.
 
 | Question | Owner | Resolves |
 |---|---|---|
-| How the orchestrator knows an item is ready: Plane state, label, or both | Infra project | T-REQS-01 |
-| Plane label set (e.g. `ready`, `manual-check`, `blocked-spec`, `escalated`) | Infra + Plane-host projects | T-REQS-01 |
-| Does the orchestrator read requirements straight from the Plane item, or expect a repo task file? (Current direction: from Plane. This departs from the process advisor's "Plane holds status only" note.) | Infra project + process advisor | T-REQS-01 |
-| Who writes the starter project, and does it need its own Plane item (e.g. "A0: compiling package + one passing test")? | Infra project | T-REQS-02 |
-| Locked/golden tests: are they used here, and who writes them if this project writes no code? | Infra project + process advisor | T-REQS-02 |
-| Can the builder build and test macOS targets (`xcodebuild` / `swift test`) for this repo, as it did in the sandbox? | Infra project | T-REQS-04 |
-| Does Claude create Plane items directly over MCP, or draft for approval first? (Default until decided: draft first) | Operator | T-REQS-03 |
+| If the first items show weakened tests, who writes tests the builder can't edit? The process advisor suggests the planner, but this project writes no code. | Operator + infra project | after first run |
 | Where escalated items go when the builder can't finish (this project writes no code) | Operator + infra project | after first run |
 | What counts as success for the experiment, beyond the app | Operator | after first run |
-| Does the design predate later decisions (attribution, referee, golden tests)? | Process advisor | T-REQS-02 |
 | Sensitivity curve shape, axis-lock threshold and dwell | Decide during build; tune at feel check | A3 |
 | Trackpad momentum handling; arrow-key step sizes | Decide during build | D2, D3 |
 | Does the sensitivity position persist between pad openings? | Operator, at D1 feel check | D1 |
@@ -74,10 +67,12 @@ Each names who answers it. "Ask, don't reinvent": sibling-project questions go t
 | Operation | Cadence / trigger | Last run | Notes |
 |---|---|---|---|
 | Lab-notebook entry | Every snag, every escalation | — | `docs/lab-notebook.md` |
+| Record per-item measures | Every finished builder item | — | List in `docs/pipeline.md` → What to record |
 | Review builder PRs against the Plane item | When asked, per PR | — | Reviewer must not be the builder |
 | Update `docs/pipeline.md` | When the process changes | — | Before harvesting changes elsewhere |
 
 ## 5. Unscheduled
+- **New pickup rules** (waits on the operator's yes): add a `Draft` state in Plane and move A3 (VOL-8) into it; write A3's exact event lists for review; correct `docs/pipeline.md`. A3 is the item most worth finishing: without it only A2, B1 and C1 can be built.
 - iPad / iPhone version and publishing the pad component (only if E2 says keep). Possible names if published: volpad, finevolume.
 - Feed process notes (local-coder project profile, manual-check item type, "pure core?" and "can the builder build this target?" as standard setup questions, kill-switch question, separate learning vs product success criteria) back to the process advisor after a few items have run.
 - A/B: Qwen4 vs the current builder model on the same task (raise-when from the process advisor).
