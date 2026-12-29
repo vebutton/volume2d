@@ -51,3 +51,15 @@
 - **E1 depends on E2.** A manual item only stops work that depends on it, so without this the
   keep-or-junk stop had no effect.
 - **A1 (VOL-6) approved for building** and moved to `Todo`.
+
+## 2026-12-28 — A1 started, pickup rules changed
+
+- Docs PR #1 opened. The infra project reported its preparation done, and A1's PR #2
+  was open by the end of the day, not yet reviewed.
+- The infra project replaced two earlier answers, citing an operator decision that the orchestrator
+  keeps going and reports rather than waiting: `Backlog` items are now buildable, and a dependency
+  no longer has to be merged first. It asked for A3 to leave `Backlog`, since A3 isn't ready.
+- After three failed runs the orchestrator opens a draft PR and moves on. It comments on items but
+  never edits them, and adds missing work to `Backlog`.
+- Claude proposed the `Draft` state, finishing A3 and correcting the docs. The operator stopped for
+  the day before deciding. Nothing was changed in Plane.

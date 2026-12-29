@@ -98,16 +98,20 @@ Date: 2026-12-28
 
 > Forward-looking only. Archaeology lives in `docs/session-state.md`. Task state lives in `TODO.md`.
 
-**Last:** 2026-12-28. Repo protected, Issues off, PAT updated (T-PROJ-02). Plane project Volume2D
-holds 5 epics and 14 items (T-REQS-02). A1 (VOL-6) is approved and in `Todo`; the rest are in
-`Backlog` (T-REQS-03). Sibling projects answered our questions
-(T-REQS-01); the outcome is in `docs/pipeline.md`.
+**Last:** 2026-12-28. Repo protected (T-PROJ-02). Plane project Volume2D holds 5 epics and 14 items
+(T-REQS-01 to 03). A1 (VOL-6) is built: PR #2 is open and not yet reviewed. The infra
+project then changed the pickup rules; our docs and Plane don't reflect that yet.
 
-**Next session — pick up here:**
-1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md.
-2. T-REQS-04: the infra project runs A1 (VOL-6). It reports its preparation done.
-3. Meanwhile: turn A3's (VOL-8) test sequences into exact event lists.
-4. After A1's PR: review it against the item and record the measures in `docs/pipeline.md`.
+**Next session — pick up here (one thing at a time, few questions):**
+1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md. Docs PR #1 waits for the operator to merge.
+2. Review A1's PR #2 against VOL-6 and record the measures listed in `docs/pipeline.md` (T-REQS-04).
+3. Waiting on the operator's yes (TODO.md section 5, "New pickup rules"): add a `Draft` state and move
+   A3 (VOL-8) into it, write A3's exact event lists for review, correct `docs/pipeline.md`.
+
+**New pickup rules (these override `docs/pipeline.md` until it is corrected):** `Todo` = do first;
+`Backlog` = ready enough, built when `Todo` is empty; not-ready items need another state. The
+orchestrator builds on unmerged PRs and past pending feel checks, and stops at E2. Not live until it
+can read Plane.
 
 **Continuity reminders:**
 - `main` takes changes only through PRs, docs included. The operator merges.
