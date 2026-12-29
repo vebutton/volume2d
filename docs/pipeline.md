@@ -24,15 +24,61 @@ there. Don't invent it here.
 - **GitHub repo**: code (from the builder), these docs, the lab notebook.
 - **Coding conventions, `AGENTS.md`, locked/golden tests, referee**: the infra project's.
 
-## Plane item format (proposed; confirm against what the orchestrator reads)
+## Plane setup
 
-- One-line description
-- Context: epic, requirement ID, items it depends on
+- **Epics** are parent work items named "Epic X: ...". This Plane edition has no Epic type.
+- **States:**
+
+| State | Meaning |
+|---|---|
+| Backlog | Draft, or approval withdrawn |
+| Todo | Approved by the operator for building |
+| In Progress | Picked up; the orchestrator links the PR |
+| Done | PR merged. For manual items, the item's "Done when" is met |
+| Cancelled | Dropped, with the reason in a comment |
+
+- **Approval:** Claude moves an item to `Todo` only when the operator says so for that item.
+  Claude writes to Plane through the operator's account, so Plane itself can't enforce this.
+  If an approved item's requirements change, it goes back to `Backlog` until approved again.
+- **"Depends on X" means X's PR is merged.** It is written in the item's text, because dependency
+  links aren't available over MCP on this Plane. The orchestrator works out the order from it.
+- **Manual items** are assigned to the operator, say so in the text, and never move to `Todo`.
+  They hold up later work only where a builder item lists them as a dependency.
+- **Labels:** none until one is needed.
+- **Not built yet (2026-12-28):** the orchestrator can't read Plane. Moving an item to `Todo`
+  starts nothing until the infra project adds that, after a first volume2d task.
+
+## Plane item format
+
+- Size (S / M), owner (builder / operator) and dependencies, on the first line
+- Description
 - Acceptance criteria (each one testable)
 - Test cases (named, with inputs and expected results)
-- Size: S / M / ⚠
-- Owner: builder / operator (manual)
-- Definition of done: tests pass, PR open and linked, reviewed by someone who didn't build it, no unrelated changes
+- Notes: builder's choices, out of scope
+- Done when: criteria met, tests pass, PR open and linked, reviewed by someone who didn't build
+  it, no unrelated changes
+
+## Tests on the build host
+
+The builder can run Swift package tests and build a menu bar app. It can't run tests hosted
+inside the app. So logic belongs in the package, and anything that needs the running app is a
+manual check by the operator.
+
+## What to record for each item
+
+No skeleton and no locked tests are deliberate choices. For at least the first three items, these
+measures in the lab notebook show whether the choices hold:
+
+1. Time or turns to the first green build, and how much of that was project setup.
+2. Whether setup trouble fades after the first item or keeps coming back.
+3. Whether the builder received the whole Plane item, with nothing cut off.
+4. Acceptance criteria the PR misses, and whether the hand-off or the model caused it.
+5. For each test case in the item: tested, weakened or missing.
+6. Tests loosened or deleted on the way to passing.
+7. Tests that pass while the operator's feel check fails.
+
+**Triggers:** setup trouble that keeps coming back means adding a skeleton. One weakened test means
+adding tests the builder can't edit.
 
 ## Sizing for the local model
 

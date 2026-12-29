@@ -27,3 +27,27 @@
 **Ruled out**
 - An `AGENTS.md`, a task-file template (`tasks/`) and a Claude-written skeleton/golden tests
   were drafted, then removed: they belong to the infra project.
+
+## 2026-12-28 — Repo protection and Plane setup
+
+**Done**
+- `main` protected with the same rules as the infra project's sandbox, Issues off, repo added to
+  the builder's PAT (T-PROJ-02). `temp/` gitignored.
+- Created the Plane project Volume2D (VOL): epics VOL-1 to VOL-5, items VOL-6 (A1) to VOL-19 (E2).
+  Operator approved the drafts (T-REQS-02).
+- Got answers from the infra project, the Plane host project and the process advisor (T-REQS-01).
+
+**Decisions**
+- **Requirements stay in Plane.** The operator wants them in a Jira-style tracker, not the repo.
+- **No skeleton and no pre-written tests.** Earlier evidence for a skeleton came from small models.
+  Assume the current model can manage until it shows it can't. A1 sets up the Swift package.
+- **Ask siblings few, open questions**, so that asking doesn't force a design on them. Proceed
+  until blocked.
+- **`Todo` = approved by the operator.** The Plane host project suggested it also mean
+  "dependencies merged". Not adopted: the orchestrator is meant to work out the order.
+- **Fine gain is exactly 0.2**, so it can be tested.
+- **Two feel checks, not three.** Axis lock is judged in the drag check.
+- **Added requirements:** a way to quit the app (C1); fingers up always raises the volume (D2).
+- **E1 depends on E2.** A manual item only stops work that depends on it, so without this the
+  keep-or-junk stop had no effect.
+- **A1 (VOL-6) approved for building** and moved to `Todo`.
