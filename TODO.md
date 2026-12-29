@@ -46,9 +46,9 @@
 
 ### REQS
 - **T-REQS-04**: the done-test for Track 1. The infra project says the item content is enough to
-  start from. Left: it finishes its own preparation (builder instructions for this repo, a referee
-  that allows tests written during the task), then runs A1. Pickup from Plane comes after that. If the infra project says an item isn't
-  enough to code from, that's a lab-notebook entry and a format change, not a failure.
+  start from, and reports its preparation done (builder instructions for this repo, a referee that
+  allows tests written during the task). Left: it runs A1. Pickup from Plane comes after that. If
+  an item turns out not to be enough to code from, that's a lab-notebook entry and a format change, not a failure.
 
 ## 3. Open questions
 Each names who answers it. "Ask, don't reinvent": sibling-project questions go to that project.

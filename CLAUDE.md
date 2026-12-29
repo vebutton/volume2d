@@ -105,7 +105,7 @@ holds 5 epics and 14 items (T-REQS-02). A1 (VOL-6) is approved and in `Todo`; th
 
 **Next session — pick up here:**
 1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md.
-2. T-REQS-04: the infra project finishes its preparation and runs A1 (VOL-6).
+2. T-REQS-04: the infra project runs A1 (VOL-6). It reports its preparation done.
 3. Meanwhile: turn A3's (VOL-8) test sequences into exact event lists.
 4. After A1's PR: review it against the item and record the measures in `docs/pipeline.md`.
 
