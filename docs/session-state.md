@@ -84,3 +84,11 @@
 **Decisions**
 - Roles in Plane, agreed by the operator: this project owns its backlog, the infra project owns how
   the orchestrator works, and the Plane host project runs Plane as a service.
+
+## 2026-12-30 — A1 closed in Plane
+
+- The operator reported that the orchestrator finished its A1 update. Checked in Plane: VOL-6 is
+  `Done` (2026-12-29) and assigned to an account other than the operator's. Its comments and PR
+  link were not checked.
+- T-REQS-04 stays open until the orchestrator picks up an item from Plane by itself.
+- Offered but not started: the lab notebook and pipeline corrections, and A3's event lists.

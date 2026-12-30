@@ -79,8 +79,8 @@ operator merges every PR.
   project holds all 5 epics and their items. A1 (and maybe A2) are written to full TDD
   depth and marked ready. The rest are drafted and get refined after A1's first run shows
   what a good item needs.
-- **Status:** Repo done. All epics and items are in Plane. A1 is built and merged. Left: the
-  orchestrator finishes its first Plane update (T-REQS-04).
+- **Status:** Repo done. All epics and items are in Plane. A1 is built, merged and `Done`. Left: the
+  orchestrator picks up an item from Plane by itself (T-REQS-04).
 - **Depends on:** Nothing. This is the first track.
 
 **Further tracks:** None yet. Likely next: monitoring the builder's first runs and
@@ -98,16 +98,19 @@ Date: 2026-12-28
 
 > Forward-looking only. Archaeology lives in `docs/session-state.md`. Task state lives in `TODO.md`.
 
-**Last:** 2026-12-29. A1 (VOL-6) reviewed and merged (PR #2), as was the docs PR (#1). Plane has a
-new `Draft` state holding A3 (VOL-8). The orchestrator now has Plane access and is updating A1
-there as its first supervised job; the operator will say when that's done.
+**Last:** 2026-12-30. A1 (VOL-6) is complete: built, reviewed, merged (PR #2), and set to `Done` in
+Plane by the orchestrator, its first supervised Plane job. A3 (VOL-8) is in `Draft`; the other
+items are in `Backlog`. The last session's docs are on branch `docs/a1-results`, in a PR for the
+operator to merge.
 
 **Next session — pick up here (one thing at a time, few questions):**
-1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md. Don't change A1 in Plane by hand.
-2. Once the operator reports the A1 update is done, check that VOL-6 reads right in Plane (T-REQS-04).
-3. Record A1's results in `docs/lab-notebook.md` (findings are in `docs/session-state.md`,
-   2026-12-29) and correct `docs/pipeline.md` (TODO.md section 5, "New pickup rules").
-4. Write A3's exact event lists for the operator's review. A3 stays in `Draft` until approved.
+1. Cold start. Re-read CLAUDE.md and CLAUDE.local.md. Check that the `docs/a1-results` PR is
+   merged, then start new docs work on a fresh branch from `main`.
+2. Offered, not yet approved: one docs PR that records A1's results in `docs/lab-notebook.md`
+   (findings are in `docs/session-state.md`, 2026-12-29) and corrects `docs/pipeline.md`
+   (TODO.md section 5, "New pickup rules").
+3. Offered, not yet approved: write A3's exact event lists for the operator's review. A3 stays in
+   `Draft` until approved. B2, C2, D1 to D3 and E1 wait on it. A2, B1 and C1 can be built now.
 
 **Pickup rules (these override `docs/pipeline.md` until it is corrected):**
 - `Draft` = requirements not ready. `Backlog` = ready enough to build. `Todo` = build first.

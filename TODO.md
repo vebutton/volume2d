@@ -47,7 +47,7 @@
 ### REQS
 - **T-REQS-04**: the done-test for Track 1. The infra project says the item content is enough to
   start from, and reports its preparation done (builder instructions for this repo, a referee that
-  allows tests written during the task). A1 is built, reviewed and merged (PR #2). Left: the orchestrator updates VOL-6 in Plane. Pickup from Plane comes after that. If
+  allows tests written during the task). A1 is built, reviewed and merged (PR #2). The orchestrator has set VOL-6 to `Done` in Plane. Left: it picks up an item from Plane by itself. If
   an item turns out not to be enough to code from, that's a lab-notebook entry and a format change, not a failure.
 
 ## 3. Open questions
